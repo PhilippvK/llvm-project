@@ -694,7 +694,8 @@ protected:
 
   bool isOperandImmEqual(const MachineOperand &MO, int64_t Value,
                          const MachineRegisterInfo &MRI,
-                         bool Splat = false) const;
+                         bool Splat = false,
+                         bool LookThroughBarrier = false) const;
 
   /// Return true if the specified operand is a G_PTR_ADD with a G_CONSTANT on
   /// the right-hand side. GlobalISel's separation of pointer and integer types

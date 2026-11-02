@@ -29,9 +29,19 @@ GIMatchTableExecutor::GIMatchTableExecutor() = default;
 bool GIMatchTableExecutor::isOperandImmEqual(const MachineOperand &MO,
                                              int64_t Value,
                                              const MachineRegisterInfo &MRI,
-                                             bool Splat) const {
+                                             bool Splat,
+                                             bool LookThroughBarrier) const {
   if (MO.isReg() && MO.getReg()) {
-    if (auto VRegVal = getIConstantVRegValWithLookThrough(MO.getReg(), MRI))
+    // The barrier prevents folding during optimization, but does not change
+    // the value seen by instruction-selection immediate predicates.
+    Register Reg = MO.getReg();
+    while (LookThroughBarrier && Reg.isVirtual()) {
+      MachineInstr *Def = getDefIgnoringCopies(Reg, MRI);
+      if (!Def || Def->getOpcode() != TargetOpcode::G_CONSTANT_FOLD_BARRIER)
+        break;
+      Reg = Def->getOperand(1).getReg();
+    }
+    if (auto VRegVal = getIConstantVRegValWithLookThrough(Reg, MRI))
       return VRegVal->Value.getSExtValue() == Value;
 
     if (Splat) {

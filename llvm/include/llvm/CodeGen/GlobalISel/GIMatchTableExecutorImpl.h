@@ -18,6 +18,7 @@
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/CodeGen/GlobalISel/GIMatchTableExecutor.h"
 #include "llvm/CodeGen/GlobalISel/GISelChangeObserver.h"
+#include "llvm/CodeGen/GlobalISel/InstructionSelector.h"
 #include "llvm/CodeGen/GlobalISel/MachineIRBuilder.h"
 #include "llvm/CodeGen/GlobalISel/Utils.h"
 #include "llvm/CodeGen/MachineInstrBuilder.h"
@@ -38,6 +39,7 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 
 namespace llvm {
 
@@ -837,7 +839,12 @@ bool GIMatchTableExecutor::executeMatchTable(
         }
 
         Value = SignExtend64(Value, Ty.getScalarSizeInBits());
-        if (!isOperandImmEqual(MO, Value, MRI, /*Splat=*/true)) {
+        // Combiners must still respect the optimization barrier. Only
+        // instruction selection may match the constant hidden behind it.
+        if (!isOperandImmEqual(
+                MO, Value, MRI, /*Splat=*/true,
+                /*LookThroughBarrier=*/
+                    std::is_base_of_v<InstructionSelector, TgtExecutor>)) {
           if (handleReject() == RejectAndGiveUp)
             return false;
         }
