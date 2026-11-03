@@ -82,6 +82,16 @@ using namespace llvm;
 
 #define DEBUG_TYPE "codegen"
 
+static void traceBBID(StringRef Event, const MachineBasicBlock &MBB) {
+  dbgs() << "BBIDTRACE event=" << Event << " function="
+         << MBB.getParent()->getName() << " mbb=" << MBB.getNumber();
+  if (auto ID = MBB.getBBID())
+    dbgs() << " base=" << ID->BaseID << " clone=" << ID->CloneID;
+  else
+    dbgs() << " base=none clone=none";
+  dbgs() << "\n";
+}
+
 static cl::opt<unsigned> AlignAllFunctions(
     "align-all-functions",
     cl::desc("Force the alignment of all functions in log2 format (e.g. 4 "
@@ -261,6 +271,10 @@ MachineFunction::~MachineFunction() {
 }
 
 void MachineFunction::clear() {
+  DEBUG_WITH_TYPE("bbid-trace", {
+    for (const auto &BB : *this)
+      traceBBID("clear", BB);
+  });
   Properties.reset();
   // Don't call destructors on MachineInstr and MachineOperand. All of their
   // memory comes from the BumpPtrAllocator which is about to be purged.
@@ -341,6 +355,10 @@ MachineFunction::addFrameInst(const MCCFIInstruction &Inst) {
 /// ordering of the blocks within the function.  If a specific MachineBasicBlock
 /// is specified, only that block and those after it are renumbered.
 void MachineFunction::RenumberBlocks(MachineBasicBlock *MBB) {
+  DEBUG_WITH_TYPE("bbid-trace", {
+    for (const auto &BB : *this)
+      traceBBID("renumber-before", BB);
+  });
   if (empty()) { MBBNumbering.clear(); return; }
   MachineFunction::iterator MBBI, E = end();
   if (MBB == nullptr)
@@ -375,6 +393,10 @@ void MachineFunction::RenumberBlocks(MachineBasicBlock *MBB) {
   // numbering, shrink MBBNumbering now.
   assert(BlockNo <= MBBNumbering.size() && "Mismatch!");
   MBBNumbering.resize(BlockNo);
+  DEBUG_WITH_TYPE("bbid-trace", {
+    for (const auto &BB : *this)
+      traceBBID("renumber-after", BB);
+  });
 }
 
 /// This method iterates over the basic blocks and assigns their IsBeginSection
@@ -471,7 +493,7 @@ MachineFunction::CreateMachineBasicBlock(const BasicBlock *BB,
       Target.Options.BBAddrMap ||
       Target.getBBSectionsType() == BasicBlockSection::List)
     MBB->setBBID(BBID.has_value() ? *BBID : UniqueBBID{NextBBID++, 0});
-  LLVM_DEBUG(dbgs() << "BBIDLOG: Created BB " << MBB->getNumber() << " with bb_id " << MBB->getBBID()->BaseID << "\n");
+  DEBUG_WITH_TYPE("bbid-trace", traceBBID("create", *MBB));
   return MBB;
 }
 
@@ -481,6 +503,7 @@ void MachineFunction::deleteMachineBasicBlock(MachineBasicBlock *MBB) {
   // Clean up any references to MBB in jump tables before deleting it.
   if (JumpTableInfo)
     JumpTableInfo->RemoveMBBFromJumpTables(MBB);
+  DEBUG_WITH_TYPE("bbid-trace", traceBBID("delete", *MBB));
   MBB->~MachineBasicBlock();
   BasicBlockRecycler.Deallocate(Allocator, MBB);
 }

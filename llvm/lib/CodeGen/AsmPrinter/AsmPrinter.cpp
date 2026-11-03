@@ -108,6 +108,7 @@
 #include "llvm/Remarks/RemarkStreamer.h"
 #include "llvm/Support/Casting.h"
 #include "llvm/Support/Compiler.h"
+#include "llvm/Support/Debug.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/Format.h"
@@ -1396,6 +1397,15 @@ void AsmPrinter::emitBBAddrMapSection(const MachineFunction &MF) {
   }
   // Emit the BB entry for each basic block in the function.
   for (const MachineBasicBlock &MBB : MF) {
+    DEBUG_WITH_TYPE("bbid-trace", {
+      dbgs() << "BBIDTRACE event=emit function=" << MF.getName()
+             << " mbb=" << MBB.getNumber();
+      if (auto ID = MBB.getBBID())
+        dbgs() << " base=" << ID->BaseID << " clone=" << ID->CloneID;
+      else
+        dbgs() << " base=none clone=none";
+      dbgs() << " map_version=" << unsigned(BBAddrMapVersion) << "\n";
+    });
     const MCSymbol *MBBSymbol =
         MBB.isEntryBlock() ? FunctionSymbol : MBB.getSymbol();
     bool IsBeginSection =

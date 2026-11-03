@@ -66,6 +66,9 @@ namespace {
           report_fatal_error("Instruction selection failed");
         LLVM_DEBUG(dbgs() << "Resetting: " << MF.getName() << '\n');
         ++NumFunctionsReset;
+        DEBUG_WITH_TYPE("bbid-trace",
+                        dbgs() << "BBIDTRACE event=reset function="
+                               << MF.getName() << " reason=failed-isel\n");
         MF.reset();
         MF.initTargetMachineFunctionInfo(MF.getSubtarget());
 

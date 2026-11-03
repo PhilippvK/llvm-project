@@ -44,6 +44,7 @@
 #include "llvm/Support/CodeGenCoverage.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/Debug.h"
+#include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/TypeSize.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Target/TargetMachine.h"
@@ -300,7 +301,7 @@ mg_session *connect_to_db(const char *host, uint16_t port)
       if (auto bbid = bb->getBBID())
           bb_id = bbid->BaseID;
       std::string store_bb = "MERGE (bb:BB {session: '" + MemgraphSession + "', stage: " + std::to_string(stage) + ", name: '" + get_bb_name(bb) + "', bb_id: " + std::to_string(bb_id) + ", func_name: '" + f_name + "', module_name: '" + module_name + "', kind: 'basicblock'})";
-      std::string set_bb_code = " SET bb.code =  '" + sanitize_str(llvm_to_string(bb)) + "'";
+      std::string set_bb_code = " SET bb.bb_clone_id = " + std::to_string(bb->getBBID()->CloneID) + ", bb.bb_identity_version = 1, bb.code =  '" + sanitize_str(llvm_to_string(bb)) + "'";
       std::string qry = store_bb + set_bb_code;
       exec_qeury(session, qry.c_str());
   }
@@ -429,6 +430,23 @@ void CDFGPass::getAnalysisUsage(AnalysisUsage &AU) const {
 
 
 bool CDFGPass::runOnMachineFunction(MachineFunction &MF) {
+  // Diagnostics do not require enabling database export or a live Memgraph.
+  DEBUG_WITH_TYPE("bbid-trace", {
+    for (const auto &BB : MF) {
+      dbgs() << "BBIDTRACE event=cdfg-stage function=" << MF.getName()
+             << " stage=" << CurrentStage
+             << " requested=" << (EnablePass || FORCE_ENABLE)
+             << " selected=" << ((CurrentStage & StageMask) != 0)
+             << " failed_isel=" << MF.getProperties().hasProperty(
+                    MachineFunctionProperties::Property::FailedISel)
+             << " mbb=" << BB.getNumber();
+      if (auto ID = BB.getBBID())
+        dbgs() << " base=" << ID->BaseID << " clone=" << ID->CloneID;
+      else
+        dbgs() << " base=none clone=none";
+      dbgs() << " instructions=" << BB.size() << "\n";
+    }
+  });
 
   if (!EnablePass && !FORCE_ENABLE) {
     return true;  // TODO: return false?
@@ -450,6 +468,15 @@ bool CDFGPass::runOnMachineFunction(MachineFunction &MF) {
      MachineFunctionProperties::Property::FailedISel)) {  // check non-gisel?
      llvm::errs() << "skipping CDFGPass in func '" << f_name << "' due to gisel failure" << "\n";
      return true;
+  }
+  // A base ID alone cannot distinguish path clones. Do not export a graph
+  // that downstream ELF/profile joins could silently identify incorrectly.
+  for (const auto &BB : MF) {
+    auto ID = BB.getBBID();
+    if (!ID)
+      report_fatal_error("CDFG export needs fixed BB IDs; enable -fbasic-block-sections=labels");
+    if (ID->CloneID != 0)
+      report_fatal_error("CDFG export cannot map nonzero BB clone IDs to the ELF base-ID map");
   }
   const TargetInstrInfo *TII = MF.getSubtarget().getInstrInfo();  // TODO: move to constructor?
 #if DEBUG

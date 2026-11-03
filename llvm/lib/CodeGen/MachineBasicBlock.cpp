@@ -42,6 +42,24 @@ using namespace llvm;
 
 #define DEBUG_TYPE "codegen"
 
+static void traceBBID(StringRef Event, const MachineBasicBlock &MBB,
+                     const MachineBasicBlock *Other = nullptr) {
+  dbgs() << "BBIDTRACE event=" << Event << " function="
+         << MBB.getParent()->getName() << " mbb=" << MBB.getNumber();
+  if (auto ID = MBB.getBBID())
+    dbgs() << " base=" << ID->BaseID << " clone=" << ID->CloneID;
+  else
+    dbgs() << " base=none clone=none";
+  if (Other) {
+    dbgs() << " other_mbb=" << Other->getNumber();
+    if (auto ID = Other->getBBID())
+      dbgs() << " other_base=" << ID->BaseID << " other_clone=" << ID->CloneID;
+    else
+      dbgs() << " other_base=none other_clone=none";
+  }
+  dbgs() << "\n";
+}
+
 static cl::opt<bool> PrintSlotIndexes(
     "print-slotindexes",
     cl::desc("When printing machine IR, annotate instructions and blocks with "
@@ -672,12 +690,12 @@ MachineBasicBlock::addLiveIn(MCRegister PhysReg, const TargetRegisterClass *RC) 
 }
 
 void MachineBasicBlock::moveBefore(MachineBasicBlock *NewAfter) {
-  LLVM_DEBUG(dbgs() << "BBIDLOG: Moved BB " << getBBID()->BaseID << " before BB " << NewAfter->getBBID()->BaseID << "\n");
+  DEBUG_WITH_TYPE("bbid-trace", traceBBID("move-before", *this, NewAfter));
   getParent()->splice(NewAfter->getIterator(), getIterator());
 }
 
 void MachineBasicBlock::moveAfter(MachineBasicBlock *NewBefore) {
-  LLVM_DEBUG(dbgs() << "BBIDLOG: Moved BB " << getBBID()->BaseID << " after BB " << NewBefore->getBBID()->BaseID << "\n");
+  DEBUG_WITH_TYPE("bbid-trace", traceBBID("move-after", *this, NewBefore));
   getParent()->splice(++NewBefore->getIterator(), getIterator());
 }
 
@@ -1059,7 +1077,7 @@ MachineBasicBlock *MachineBasicBlock::splitAt(MachineInstr &MI,
 
   if (LIS)
     LIS->insertMBBInMaps(SplitBB);
-  LLVM_DEBUG(dbgs() << "BBIDLOG: Split BB " << getBBID()->BaseID << " -> New BB " << SplitBB->getBBID()->BaseID << "\n");
+  DEBUG_WITH_TYPE("bbid-trace", traceBBID("split", *this, SplitBB));
 
   return SplitBB;
 }
@@ -1469,7 +1487,7 @@ MachineBasicBlock::insert(instr_iterator I, MachineInstr *MI) {
 /// does not delete it.
 MachineBasicBlock *MachineBasicBlock::removeFromParent() {
   assert(getParent() && "Not embedded in a function!");
-  LLVM_DEBUG(dbgs() << "BBIDLOG: Erasing BB " << this->getNumber() << " with bb_id " << getBBID()->BaseID << "\n");
+  DEBUG_WITH_TYPE("bbid-trace", traceBBID("detach", *this));
   getParent()->remove(this);
   return this;
 }
@@ -1477,7 +1495,7 @@ MachineBasicBlock *MachineBasicBlock::removeFromParent() {
 /// This method unlinks 'this' from the containing function, and deletes it.
 void MachineBasicBlock::eraseFromParent() {
   assert(getParent() && "Not embedded in a function!");
-  LLVM_DEBUG(dbgs() << "BBIDLOG: Removing BB " << this->getNumber() << " with bb_id " << getBBID()->BaseID << "\n");
+  DEBUG_WITH_TYPE("bbid-trace", traceBBID("erase", *this));
   getParent()->erase(this);
 }
 
