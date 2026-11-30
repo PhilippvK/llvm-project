@@ -634,6 +634,9 @@ static constexpr FeatureBitset XCVFeatureGroup = {
     RISCV::FeatureVendorXCValu,      RISCV::FeatureVendorXCVsimd,
     RISCV::FeatureVendorXCVbi};
 
+// RISCVDisassembler.cpp - riscv_disass_feature_groups - INSERTION_START
+// RISCVDisassembler.cpp - riscv_disass_feature_groups - INSERTION_END
+
 static constexpr FeatureBitset XRivosFeatureGroup = {
     RISCV::FeatureVendorXRivosVisni,
     RISCV::FeatureVendorXRivosVizip,
@@ -689,6 +692,8 @@ static constexpr FeatureBitset XSMTGroup = {RISCV::FeatureVendorXSMTVDot};
 static constexpr DecoderListEntry DecoderList32[]{
     // Vendor Extensions
     {DecoderTableXCV32, XCVFeatureGroup, "CORE-V extensions"},
+// RISCVDisassembler.cpp - riscv_disass_decoder_list_32 - INSERTION_START
+// RISCVDisassembler.cpp - riscv_disass_decoder_list_32 - INSERTION_END
     {DecoderTableXRivos32, XRivosFeatureGroup, "Rivos"},
     {DecoderTableXqci32, XqciFeatureGroup, "Qualcomm uC Extensions"},
     {DecoderTableXVentana32,
@@ -750,6 +755,8 @@ static constexpr DecoderListEntry DecoderList16[]{
     {DecoderTableXqccmp16,
      {RISCV::FeatureVendorXqccmp},
      "Xqccmp (Qualcomm 16-bit Push/Pop & Double Move Instructions)"},
+// RISCVDisassembler.cpp - riscv_disass_decoder_list_16 - INSERTION_START
+// RISCVDisassembler.cpp - riscv_disass_decoder_list_16 - INSERTION_END
     {DecoderTableXwchc16, {RISCV::FeatureVendorXwchc}, "WCH QingKe XW"},
     // Standard Extensions
     // DecoderTableZicfiss16 must be checked before DecoderTable16.
@@ -790,6 +797,8 @@ DecodeStatus RISCVDisassembler::getInstruction16(MCInst &MI, uint64_t &Size,
 
 static constexpr DecoderListEntry DecoderList48[]{
     {DecoderTableXqci48, XqciFeatureGroup, "Qualcomm uC 48bit"},
+// RISCVDisassembler.cpp - riscv_disass_decoder_list_48 - INSERTION_START
+// RISCVDisassembler.cpp - riscv_disass_decoder_list_48 - INSERTION_END
 };
 
 DecodeStatus RISCVDisassembler::getInstruction48(MCInst &MI, uint64_t &Size,

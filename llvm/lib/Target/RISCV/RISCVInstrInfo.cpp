@@ -3050,6 +3050,8 @@ bool RISCVInstrInfo::verifyInstruction(const MachineInstr &MI,
         CASE_OPERAND_SIMM(10)
         CASE_OPERAND_SIMM(11)
         CASE_OPERAND_SIMM(26)
+// RISCVInstrInfo.cpp - riscv_verify_operands - INSERTION_START
+// RISCVInstrInfo.cpp - riscv_verify_operands - INSERTION_END
         // clang-format on
         case RISCVOp::OPERAND_SIMM5_PLUS1:
           Ok = Imm >= -15 && Imm <= 16;

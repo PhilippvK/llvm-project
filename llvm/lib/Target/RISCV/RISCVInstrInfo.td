@@ -379,6 +379,9 @@ def bare_simm13_lsb0 : BareSImm13Lsb0MaybeSym,
   let OperandType = "OPERAND_PCREL";
 }
 
+// RISCVInstrInfo.td - field_types - INSERTION_START
+// RISCVInstrInfo.td - field_types - INSERTION_END
+
 // We need this (sort of) duplicate definition since adding ImmLeaf to
 // bare_simm13_lsb0 above makes it not sit well with codegen patterns where it
 // is used to match with a basic block (eg. BccPat<>).
@@ -522,6 +525,9 @@ class AddrRegRegScale<int N>
 class AddrRegZextRegScale<int N>
     : ComplexPattern<i64, 3, "SelectAddrRegZextRegScale<"#N#", 32>",
                      [], [], 10>;
+
+// RISCVInstrInfo.td - riscv_instr_info_includes - INSERTION_START
+// RISCVInstrInfo.td - riscv_instr_info_includes - INSERTION_END
 
 // Return the negation of an immediate value.
 def NegImm : SDNodeXForm<imm, [{
