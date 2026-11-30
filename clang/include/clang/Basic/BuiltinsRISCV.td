@@ -169,4 +169,107 @@ include "clang/Basic/BuiltinsRISCVXAndes.td"
 include "clang/Basic/BuiltinsRISCVXMIPS.td"
 
 // BuiltinsRISCV.td - builtins_riscv - INSERTION_START
+// xcfuwca
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_push_weights_lane0 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_push_weights_lane1 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_push_weights_lane2 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_push_weights_lane3 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_set_codebook_2b : RISCVBuiltin<"int32_t(uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_set_codebook_4b : RISCVBuiltin<"int32_t(uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_set_codebook_16b_lo : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_set_codebook_16b_hi : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_mac_lane0 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_mac_lane1 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_mac_lane2 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_mac_lane3 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_mac_lane01 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_mac_lane23 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_mac_lane0123 : RISCVBuiltin<"int32_t(uint32_t, uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_rst_lane0 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_rst_lane2 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_rst_lane3 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_rst_lane1 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_rst_lane01 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_rst_lane23 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_alu_rst_lane0123 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_lane0 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_lane1 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_lane2 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_lane3 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_no_reset_lane0 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_no_reset_lane1 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_no_reset_lane2 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_mac_read_no_reset_lane3 : RISCVBuiltin<"int32_t()", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_debug_dump_lane0 : RISCVBuiltin<"int32_t(uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_debug_dump_lane1 : RISCVBuiltin<"int32_t(uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_debug_dump_lane2 : RISCVBuiltin<"int32_t(uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
+let Attributes = [NoThrow] in {
+  def xcfuwca_cfu0_debug_dump_lane3 : RISCVBuiltin<"int32_t(uint32_t)", "xcfuwca,32bit">;
+} // Attributes = [NoThrow]
 // BuiltinsRISCV.td - builtins_riscv - INSERTION_END

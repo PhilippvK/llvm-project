@@ -1210,6 +1210,108 @@ Value *CodeGenFunction::EmitRISCVBuiltinExpr(unsigned BuiltinID,
     break;
 
 // RISCV.cpp - cg_builtin - INSERTION_START
+case RISCV::BI__builtin_riscv_xcfuwca_cfu0_push_weights_lane0:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_push_weights_lane0;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_push_weights_lane1:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_push_weights_lane1;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_push_weights_lane2:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_push_weights_lane2;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_push_weights_lane3:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_push_weights_lane3;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_set_codebook_2b:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_set_codebook_2b;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_set_codebook_4b:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_set_codebook_4b;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_set_codebook_16b_lo:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_set_codebook_16b_lo;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_set_codebook_16b_hi:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_set_codebook_16b_hi;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_mac_lane0:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_mac_lane0;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_mac_lane1:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_mac_lane1;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_mac_lane2:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_mac_lane2;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_mac_lane3:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_mac_lane3;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_mac_lane01:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_mac_lane01;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_mac_lane23:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_mac_lane23;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_mac_lane0123:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_mac_lane0123;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_rst_lane0:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_rst_lane0;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_rst_lane2:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_rst_lane2;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_rst_lane3:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_rst_lane3;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_rst_lane1:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_rst_lane1;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_rst_lane01:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_rst_lane01;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_rst_lane23:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_rst_lane23;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_alu_rst_lane0123:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_alu_rst_lane0123;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_lane0:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_lane0;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_lane1:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_lane1;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_lane2:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_lane2;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_lane3:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_lane3;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_no_reset_lane0:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_no_reset_lane0;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_no_reset_lane1:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_no_reset_lane1;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_no_reset_lane2:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_no_reset_lane2;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_mac_read_no_reset_lane3:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_mac_read_no_reset_lane3;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_debug_dump_lane0:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_debug_dump_lane0;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_debug_dump_lane1:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_debug_dump_lane1;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_debug_dump_lane2:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_debug_dump_lane2;
+    break;
+  case RISCV::BI__builtin_riscv_xcfuwca_cfu0_debug_dump_lane3:
+    ID = Intrinsic::riscv_xcfuwca_cfu0_debug_dump_lane3;
+    break;
 // RISCV.cpp - cg_builtin - INSERTION_END
 
   // Zksed

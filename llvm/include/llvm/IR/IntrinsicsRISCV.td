@@ -1907,6 +1907,145 @@ let TargetPrefix = "riscv" in {
   def int_riscv_vsm3c    : RISCVBinaryAAXUnMaskedZvk<IsVI=1>;
   def int_riscv_vsm3me   : RISCVBinaryAAXUnMasked;
 // IntrinsicsRISCV.td - intrinsics_riscv - INSERTION_START
+let TargetPrefix = "riscv" in {
+  def int_riscv_xcfuwca_cfu0_push_weights_lane0 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_push_weights_lane1 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_push_weights_lane2 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_push_weights_lane3 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_set_codebook_2b : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_set_codebook_4b : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_set_codebook_16b_lo : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_set_codebook_16b_hi : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_mac_lane0 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_mac_lane1 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_mac_lane2 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_mac_lane3 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_mac_lane01 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_mac_lane23 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_mac_lane0123 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty, llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_rst_lane0 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_rst_lane2 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_rst_lane3 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_rst_lane1 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_rst_lane01 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_rst_lane23 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_alu_rst_lane0123 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_lane0 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_lane1 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_lane2 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_lane3 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_no_reset_lane0 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_no_reset_lane1 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_no_reset_lane2 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_mac_read_no_reset_lane3 : Intrinsic<
+    [llvm_i32_ty],
+    [],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_debug_dump_lane0 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_debug_dump_lane1 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_debug_dump_lane2 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+  def int_riscv_xcfuwca_cfu0_debug_dump_lane3 : Intrinsic<
+    [llvm_i32_ty],
+    [llvm_i32_ty],
+    [IntrNoMem, IntrHasSideEffects]>;
+
+}
 // IntrinsicsRISCV.td - intrinsics_riscv - INSERTION_END
 } // TargetPrefix = "riscv"
 
