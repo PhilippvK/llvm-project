@@ -635,6 +635,9 @@ static constexpr FeatureBitset XCVFeatureGroup = {
     RISCV::FeatureVendorXCVbi};
 
 // RISCVDisassembler.cpp - riscv_disass_feature_groups - INSERTION_START
+static constexpr FeatureBitset XCFU0MultilaneFeatureGroup = {
+    RISCV::FeatureVendorXCFUWCA,
+};
 // RISCVDisassembler.cpp - riscv_disass_feature_groups - INSERTION_END
 
 static constexpr FeatureBitset XRivosFeatureGroup = {
@@ -693,6 +696,7 @@ static constexpr DecoderListEntry DecoderList32[]{
     // Vendor Extensions
     {DecoderTableXCV32, XCVFeatureGroup, "CORE-V extensions"},
 // RISCVDisassembler.cpp - riscv_disass_decoder_list_32 - INSERTION_START
+{DecoderTableXCFU0Multilane32, XCFU0MultilaneFeatureGroup, "XCFU0Multilane opcode table"},
 // RISCVDisassembler.cpp - riscv_disass_decoder_list_32 - INSERTION_END
     {DecoderTableXRivos32, XRivosFeatureGroup, "Rivos"},
     {DecoderTableXqci32, XqciFeatureGroup, "Qualcomm uC Extensions"},
