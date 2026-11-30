@@ -909,4 +909,6 @@ let RegInfos = XLenRI in {
 }
 
 // RISCVRegisterInfo.td - riscv_register_info - INSERTION_START
+let Namespace = "RISCV" in def WCAState : Register<"wcastate">;
+
 // RISCVRegisterInfo.td - riscv_register_info - INSERTION_END
