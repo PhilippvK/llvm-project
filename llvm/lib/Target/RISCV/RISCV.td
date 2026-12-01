@@ -110,3 +110,5 @@ def RISCV : Target {
 include "seal5.td"
 
 // RISCV.td - riscv_td_includes - INSERTION_END
+
+include "RISCVSchedWCA.td"
