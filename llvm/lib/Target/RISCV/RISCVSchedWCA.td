@@ -280,7 +280,7 @@ def WCAVexM2MACResp : SchedWriteRes<[WCAVexM2Issue]> { let Latency = 1; let Rele
 def WCAVexM2MACState : SchedWriteRes<[WCAVexM2Gate]> { let NumMicroOps = 0; let Latency = 1; let ReleaseAtCycles = [1]; }
 def : InstRW<[WCAVexM2MACResp, WCAVexM2MACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m2", WCAVexM2Model, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m2", WCAVexM2Model, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM12cBlocking.td - WCAVexM12cBlocking Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -561,7 +561,7 @@ def WCAVexM12cBlockingMACResp : SchedWriteRes<[WCAVexM12cBlockingIssue]> { let L
 def WCAVexM12cBlockingMACState : SchedWriteRes<[WCAVexM12cBlockingGate, WCAVexM12cBlockingMAC]> { let NumMicroOps = 0; let Latency = 4; let ReleaseAtCycles = [4, 3]; let BeginGroup = 1; let EndGroup = 1; }
 def : InstRW<[WCAVexM12cBlockingMACResp, WCAVexM12cBlockingMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m12cblocking", WCAVexM12cBlockingModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m12cblocking", WCAVexM12cBlockingModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM32cBlocking.td - WCAVexM32cBlocking Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -842,7 +842,7 @@ def WCAVexM32cBlockingMACResp : SchedWriteRes<[WCAVexM32cBlockingIssue]> { let L
 def WCAVexM32cBlockingMACState : SchedWriteRes<[WCAVexM32cBlockingGate, WCAVexM32cBlockingMAC]> { let NumMicroOps = 0; let Latency = 4; let ReleaseAtCycles = [4, 3]; let BeginGroup = 1; let EndGroup = 1; }
 def : InstRW<[WCAVexM32cBlockingMACResp, WCAVexM32cBlockingMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m32cblocking", WCAVexM32cBlockingModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m32cblocking", WCAVexM32cBlockingModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM12cAsync.td - WCAVexM12cAsync Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -1123,7 +1123,7 @@ def WCAVexM12cAsyncMACResp : SchedWriteRes<[WCAVexM12cAsyncIssue]> { let Latency
 def WCAVexM12cAsyncMACState : SchedWriteRes<[WCAVexM12cAsyncGate, WCAVexM12cAsyncMAC]> { let NumMicroOps = 0; let Latency = 3; let ReleaseAtCycles = [3, 3]; }
 def : InstRW<[WCAVexM12cAsyncMACResp, WCAVexM12cAsyncMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m12casync", WCAVexM12cAsyncModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m12casync", WCAVexM12cAsyncModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM32cAsync.td - WCAVexM32cAsync Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -1404,7 +1404,7 @@ def WCAVexM32cAsyncMACResp : SchedWriteRes<[WCAVexM32cAsyncIssue]> { let Latency
 def WCAVexM32cAsyncMACState : SchedWriteRes<[WCAVexM32cAsyncGate, WCAVexM32cAsyncMAC]> { let NumMicroOps = 0; let Latency = 3; let ReleaseAtCycles = [3, 3]; }
 def : InstRW<[WCAVexM32cAsyncMACResp, WCAVexM32cAsyncMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m32casync", WCAVexM32cAsyncModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m32casync", WCAVexM32cAsyncModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM18cBlocking.td - WCAVexM18cBlocking Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -1685,7 +1685,7 @@ def WCAVexM18cBlockingMACResp : SchedWriteRes<[WCAVexM18cBlockingIssue]> { let L
 def WCAVexM18cBlockingMACState : SchedWriteRes<[WCAVexM18cBlockingGate, WCAVexM18cBlockingMAC]> { let NumMicroOps = 0; let Latency = 10; let ReleaseAtCycles = [10, 9]; let BeginGroup = 1; let EndGroup = 1; }
 def : InstRW<[WCAVexM18cBlockingMACResp, WCAVexM18cBlockingMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m18cblocking", WCAVexM18cBlockingModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m18cblocking", WCAVexM18cBlockingModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM38cBlocking.td - WCAVexM38cBlocking Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -1966,7 +1966,7 @@ def WCAVexM38cBlockingMACResp : SchedWriteRes<[WCAVexM38cBlockingIssue]> { let L
 def WCAVexM38cBlockingMACState : SchedWriteRes<[WCAVexM38cBlockingGate, WCAVexM38cBlockingMAC]> { let NumMicroOps = 0; let Latency = 10; let ReleaseAtCycles = [10, 9]; let BeginGroup = 1; let EndGroup = 1; }
 def : InstRW<[WCAVexM38cBlockingMACResp, WCAVexM38cBlockingMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m38cblocking", WCAVexM38cBlockingModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m38cblocking", WCAVexM38cBlockingModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM18cAsync.td - WCAVexM18cAsync Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -2247,7 +2247,7 @@ def WCAVexM18cAsyncMACResp : SchedWriteRes<[WCAVexM18cAsyncIssue]> { let Latency
 def WCAVexM18cAsyncMACState : SchedWriteRes<[WCAVexM18cAsyncGate, WCAVexM18cAsyncMAC]> { let NumMicroOps = 0; let Latency = 9; let ReleaseAtCycles = [9, 9]; }
 def : InstRW<[WCAVexM18cAsyncMACResp, WCAVexM18cAsyncMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m18casync", WCAVexM18cAsyncModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m18casync", WCAVexM18cAsyncModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM38cAsync.td - WCAVexM38cAsync Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -2528,7 +2528,7 @@ def WCAVexM38cAsyncMACResp : SchedWriteRes<[WCAVexM38cAsyncIssue]> { let Latency
 def WCAVexM38cAsyncMACState : SchedWriteRes<[WCAVexM38cAsyncGate, WCAVexM38cAsyncMAC]> { let NumMicroOps = 0; let Latency = 9; let ReleaseAtCycles = [9, 9]; }
 def : InstRW<[WCAVexM38cAsyncMACResp, WCAVexM38cAsyncMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m38casync", WCAVexM38cAsyncModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m38casync", WCAVexM38cAsyncModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM14cBlocking.td - WCAVexM14cBlocking Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -2809,7 +2809,7 @@ def WCAVexM14cBlockingMACResp : SchedWriteRes<[WCAVexM14cBlockingIssue]> { let L
 def WCAVexM14cBlockingMACState : SchedWriteRes<[WCAVexM14cBlockingGate, WCAVexM14cBlockingMAC]> { let NumMicroOps = 0; let Latency = 6; let ReleaseAtCycles = [6, 5]; let BeginGroup = 1; let EndGroup = 1; }
 def : InstRW<[WCAVexM14cBlockingMACResp, WCAVexM14cBlockingMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m14cblocking", WCAVexM14cBlockingModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m14cblocking", WCAVexM14cBlockingModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM34cBlocking.td - WCAVexM34cBlocking Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -3090,7 +3090,7 @@ def WCAVexM34cBlockingMACResp : SchedWriteRes<[WCAVexM34cBlockingIssue]> { let L
 def WCAVexM34cBlockingMACState : SchedWriteRes<[WCAVexM34cBlockingGate, WCAVexM34cBlockingMAC]> { let NumMicroOps = 0; let Latency = 6; let ReleaseAtCycles = [6, 5]; let BeginGroup = 1; let EndGroup = 1; }
 def : InstRW<[WCAVexM34cBlockingMACResp, WCAVexM34cBlockingMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m34cblocking", WCAVexM34cBlockingModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m34cblocking", WCAVexM34cBlockingModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM14cAsync.td - WCAVexM14cAsync Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -3371,7 +3371,7 @@ def WCAVexM14cAsyncMACResp : SchedWriteRes<[WCAVexM14cAsyncIssue]> { let Latency
 def WCAVexM14cAsyncMACState : SchedWriteRes<[WCAVexM14cAsyncGate, WCAVexM14cAsyncMAC]> { let NumMicroOps = 0; let Latency = 5; let ReleaseAtCycles = [5, 5]; }
 def : InstRW<[WCAVexM14cAsyncMACResp, WCAVexM14cAsyncMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m14casync", WCAVexM14cAsyncModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m14casync", WCAVexM14cAsyncModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;
 //==- RISCVSchedWCAVexM34cAsync.td - WCAVexM34cAsync Scheduling Definitions ----*- tablegen -*-=//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
@@ -3652,4 +3652,4 @@ def WCAVexM34cAsyncMACResp : SchedWriteRes<[WCAVexM34cAsyncIssue]> { let Latency
 def WCAVexM34cAsyncMACState : SchedWriteRes<[WCAVexM34cAsyncGate, WCAVexM34cAsyncMAC]> { let NumMicroOps = 0; let Latency = 5; let ReleaseAtCycles = [5, 5]; }
 def : InstRW<[WCAVexM34cAsyncMACResp, WCAVexM34cAsyncMACState], (instrs CFU0_ALU_MAC_LANE0, CFU0_ALU_MAC_LANE01, CFU0_ALU_MAC_LANE0123, CFU0_ALU_MAC_LANE1, CFU0_ALU_MAC_LANE2, CFU0_ALU_MAC_LANE23, CFU0_ALU_MAC_LANE3)>;
 }
-def : RISCVProcessorModel<"wca-vex-m34casync", WCAVexM34cAsyncModel, [TunePostRAScheduler], [Feature32Bit, FeatureStdExtI, FeatureStdExtM]>;
+def : RISCVProcessorModel<"wca-vex-m34casync", WCAVexM34cAsyncModel, [Feature32Bit, FeatureStdExtI, FeatureStdExtM], [TunePostRAScheduler]>;

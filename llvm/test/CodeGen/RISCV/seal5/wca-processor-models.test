@@ -1,0 +1,19 @@
+# RUN: llvm-tblgen -gen-riscv-target-def -I %S/../../../../lib/Target/RISCV -I %S/../../../../include %S/../../../../lib/Target/RISCV/RISCV.td | FileCheck %s
+
+# RISCVProcessorModel takes architecture features before tuning features.
+# Swapping them leaves XLen unset and crashes assertions-enabled TableGen.
+# Keep the legacy processor names and RV32IM ISA while enabling post-RA tuning.
+
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m2"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m12cblocking"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m32cblocking"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m12casync"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m32casync"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m14cblocking"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m34cblocking"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m14casync"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m34casync"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m18cblocking"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m38cblocking"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m18casync"}, {"rv32i2p1_m2p0"},
+# CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m38casync"}, {"rv32i2p1_m2p0"},
