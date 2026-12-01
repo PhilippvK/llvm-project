@@ -1,8 +1,11 @@
 # RUN: llvm-tblgen -gen-riscv-target-def -I %S/../../../../lib/Target/RISCV -I %S/../../../../include %S/../../../../lib/Target/RISCV/RISCV.td | FileCheck %s
+# RUN: llvm-tblgen -gen-subtarget -I %S/../../../../lib/Target/RISCV -I %S/../../../../include %S/../../../../lib/Target/RISCV/RISCV.td -o %t
 
 # RISCVProcessorModel takes architecture features before tuning features.
 # Swapping them leaves XLen unset and crashes assertions-enabled TableGen.
 # Keep the legacy processor names and RV32IM ISA while enabling post-RA tuning.
+# Exercise subtarget generation too: native delayed-resource profiles must also
+# handle the multi-write scheduling classes inherited from the RISC-V ISA.
 
 # CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m2"}, {"rv32i2p1_m2p0"},
 # CHECK-DAG: PROC({{[^,]+}}, {"wca-vex-m12cblocking"}, {"rv32i2p1_m2p0"},
