@@ -82,6 +82,8 @@ class RISCVInstrInfo : public RISCVGenInstrInfo {
   const RISCVRegisterInfo RegInfo;
 
 public:
+  bool isGlobalMemoryObject(const MachineInstr *MI) const override;
+
   explicit RISCVInstrInfo(const RISCVSubtarget &STI);
 
   const RISCVRegisterInfo &getRegisterInfo() const { return RegInfo; }

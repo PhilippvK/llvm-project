@@ -165,6 +165,9 @@ BitVector RISCVRegisterInfo::getReservedRegs(const MachineFunction &MF) const {
   markSuperRegs(Reserved, RISCV::FRM);
   markSuperRegs(Reserved, RISCV::FFLAGS);
 
+  // Opaque state dependency for the multilane WCA.
+  markSuperRegs(Reserved, RISCV::WCAState);
+
   // SiFive VCIX state registers.
   markSuperRegs(Reserved, RISCV::SF_VCIX_STATE);
 

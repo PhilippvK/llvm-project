@@ -5314,3 +5314,114 @@ bool RISCVInstrInfo::isVRegCopy(const MachineInstr *MI, unsigned LMul) const {
       RISCVVType::decodeVLMUL(RISCVRI::getLMul(RC->TSFlags));
   return (!RCFractional && LMul == RCLMul) || (RCFractional && LMul == 1);
 }
+
+// WCA scheduling: register-only effects remain ordered through WCAState.
+bool RISCVInstrInfo::isGlobalMemoryObject(const MachineInstr *MI) const {
+  // SEAL5_SCHEDULING_MEMORY_BEGIN
+  {
+    auto Tune = MI->getMF()->getFunction().getFnAttribute("tune-cpu");
+    if (Tune.isStringAttribute() && (Tune.getValueAsString() == "seal5-wca-rocket-8casync" || Tune.getValueAsString() == "seal5-wca-rocket-2casync" || Tune.getValueAsString() == "seal5-wca-vex-8casync" || Tune.getValueAsString() == "seal5-wca-vex-2casync" || Tune.getValueAsString() == "seal5-wca-vex-refined-8casync" || Tune.getValueAsString() == "seal5-wca-vex-admission-8casync" || Tune.getValueAsString() == "seal5-wca-vex-forwarding-8casync" || Tune.getValueAsString() == "seal5-wca-vex-pipeline-8casync" || Tune.getValueAsString() == "seal5-wca-vex-refined-2casync" || Tune.getValueAsString() == "seal5-wca-vex-admission-2casync" || Tune.getValueAsString() == "seal5-wca-vex-forwarding-2casync" || Tune.getValueAsString() == "seal5-wca-vex-pipeline-2casync")) {
+      switch (MI->getOpcode()) {
+    case RISCV::CFU0_ALU_MAC_LANE0:
+    case RISCV::CFU0_ALU_MAC_LANE01:
+    case RISCV::CFU0_ALU_MAC_LANE0123:
+    case RISCV::CFU0_ALU_MAC_LANE1:
+    case RISCV::CFU0_ALU_MAC_LANE2:
+    case RISCV::CFU0_ALU_MAC_LANE23:
+    case RISCV::CFU0_ALU_MAC_LANE3:
+    case RISCV::CFU0_ALU_RST_LANE0:
+    case RISCV::CFU0_ALU_RST_LANE01:
+    case RISCV::CFU0_ALU_RST_LANE0123:
+    case RISCV::CFU0_ALU_RST_LANE1:
+    case RISCV::CFU0_ALU_RST_LANE2:
+    case RISCV::CFU0_ALU_RST_LANE23:
+    case RISCV::CFU0_ALU_RST_LANE3:
+    case RISCV::CFU0_DEBUG_DUMP_LANE0:
+    case RISCV::CFU0_DEBUG_DUMP_LANE1:
+    case RISCV::CFU0_DEBUG_DUMP_LANE2:
+    case RISCV::CFU0_DEBUG_DUMP_LANE3:
+    case RISCV::CFU0_MAC_READ_LANE0:
+    case RISCV::CFU0_MAC_READ_LANE1:
+    case RISCV::CFU0_MAC_READ_LANE2:
+    case RISCV::CFU0_MAC_READ_LANE3:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE0:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE1:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE2:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE3:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE0:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE1:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE2:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE3:
+    case RISCV::CFU0_SET_CODEBOOK_16B_HI:
+    case RISCV::CFU0_SET_CODEBOOK_16B_LO:
+    case RISCV::CFU0_SET_CODEBOOK_2B:
+    case RISCV::CFU0_SET_CODEBOOK_4B:
+        if (MI->mayLoadOrStore())
+          return TargetInstrInfo::isGlobalMemoryObject(MI);
+        for (const MachineInstr &Other : *MI->getParent()) {
+          if (Other.isCall() || (!Other.mayLoadOrStore() && ((Other.readsRegister(RISCV::WCAState, &getRegisterInfo()) && Other.definesRegister(RISCV::WCAState, &getRegisterInfo())))))
+            continue;
+          if (Other.isInlineAsm() && !Other.getOperand(0).getSymbolName()[0])
+            continue;
+          if (Other.isInlineAsm() || TargetInstrInfo::isGlobalMemoryObject(&Other))
+            return TargetInstrInfo::isGlobalMemoryObject(MI);
+        }
+        return false;
+      default: break;
+      }
+    }
+  }
+  // SEAL5_SCHEDULING_MEMORY_END
+  auto Tune = MI->getMF()->getFunction().getFnAttribute("tune-cpu");
+  if (Tune.isStringAttribute() && Tune.getValueAsString().starts_with("wca-vex-")) {
+    switch (MI->getOpcode()) {
+    case RISCV::CFU0_ALU_MAC_LANE0:
+    case RISCV::CFU0_ALU_MAC_LANE01:
+    case RISCV::CFU0_ALU_MAC_LANE0123:
+    case RISCV::CFU0_ALU_MAC_LANE1:
+    case RISCV::CFU0_ALU_MAC_LANE2:
+    case RISCV::CFU0_ALU_MAC_LANE23:
+    case RISCV::CFU0_ALU_MAC_LANE3:
+    case RISCV::CFU0_ALU_RST_LANE0:
+    case RISCV::CFU0_ALU_RST_LANE01:
+    case RISCV::CFU0_ALU_RST_LANE0123:
+    case RISCV::CFU0_ALU_RST_LANE1:
+    case RISCV::CFU0_ALU_RST_LANE2:
+    case RISCV::CFU0_ALU_RST_LANE23:
+    case RISCV::CFU0_ALU_RST_LANE3:
+    case RISCV::CFU0_DEBUG_DUMP_LANE0:
+    case RISCV::CFU0_DEBUG_DUMP_LANE1:
+    case RISCV::CFU0_DEBUG_DUMP_LANE2:
+    case RISCV::CFU0_DEBUG_DUMP_LANE3:
+    case RISCV::CFU0_MAC_READ_LANE0:
+    case RISCV::CFU0_MAC_READ_LANE1:
+    case RISCV::CFU0_MAC_READ_LANE2:
+    case RISCV::CFU0_MAC_READ_LANE3:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE0:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE1:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE2:
+    case RISCV::CFU0_MAC_READ_NO_RESET_LANE3:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE0:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE1:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE2:
+    case RISCV::CFU0_PUSH_WEIGHTS_LANE3:
+    case RISCV::CFU0_SET_CODEBOOK_16B_HI:
+    case RISCV::CFU0_SET_CODEBOOK_16B_LO:
+    case RISCV::CFU0_SET_CODEBOOK_2B:
+    case RISCV::CFU0_SET_CODEBOOK_4B:
+      // Keep legacy inline asm and ordered observations conservative.
+      for (const MachineInstr &Other : *MI->getParent()) {
+        if (Other.isCall() || (Other.readsRegister(RISCV::WCAState, &getRegisterInfo()) &&
+                               Other.definesRegister(RISCV::WCAState, &getRegisterInfo())))
+          continue;
+        if (Other.isInlineAsm() && !Other.getOperand(0).getSymbolName()[0])
+          continue; // Empty placement barriers retain ordinary memory edges.
+        if (Other.isInlineAsm() || TargetInstrInfo::isGlobalMemoryObject(&Other))
+          return TargetInstrInfo::isGlobalMemoryObject(MI);
+      }
+      return false;
+    default: break;
+    }
+  }
+  return TargetInstrInfo::isGlobalMemoryObject(MI);
+}
